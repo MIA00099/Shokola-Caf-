@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shokola Café | Kigali</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        shokola: {
+                            50: '#faf8f5',
+                            100: '#f0e9df',
+                            800: '#4a3b32',
+                            900: '#2d241e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a premium feel */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #faf8f5; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        @media (min-width: 1280px) { .masonry-grid { column-count: 4; } }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+
+        /* Hover overlay transition */
+        .menu-overlay {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .menu-item:hover .menu-overlay {
+            opacity: 1;
+        }
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-shokola-50 text-shokola-900 font-sans antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 flex justify-between items-center text-white">
+        <a href="#" class="font-serif text-3xl font-semibold tracking-wider">Shokola</a>
+        <div class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-medium">
+            <a href="#vibe" class="hover:text-white/70 transition">The Vibe</a>
+            <a href="#menu" class="hover:text-white/70 transition">Menu</a>
+            <a href="#visit" class="hover:text-white/70 transition">Visit Us</a>
+        </div>
+        <button class="md:hidden">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- Hero Image: Represents the view/rooftop (Image 2.jfif) -->
+            <img src="2.jfif" alt="Shokola Cafe View" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-black/40"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-4 flex flex-col items-center">
+            <p class="text-white/80 uppercase tracking-[0.3em] text-sm mb-4">KPL Rooftop, Kigali</p>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl text-white mb-6 leading-tight">Your View.<br>Your Space.</h1>
+            <a href="#menu" class="mt-8 px-8 py-3 bg-white text-shokola-900 text-sm uppercase tracking-widest font-medium hover:bg-shokola-100 transition-colors duration-300">
+                Explore the Menu
+            </a>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 z-10 animate-bounce">
+            <a href="#vibe" class="text-white/70 hover:text-white">
+                <i data-lucide="chevron-down" class="w-8 h-8"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- The Vibe Section (20 Venue Images) -->
+    <section id="vibe" class="py-24 px-6 md:px-12 max-w-screen-2xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="font-serif text-4xl md:text-5xl mb-4">The Atmosphere</h2>
+            <p class="max-w-2xl mx-auto text-gray-500 leading-relaxed">
+                A bright, airy escape perched above Kigali. Surrounded by books, lush greenery, and panoramic views, it's the perfect backdrop for deep work or deep conversations.
+            </p>
+        </div>
+
+        <!-- Masonry Grid Container -->
+        <div id="vibe-gallery" class="masonry-grid">
+            <!-- Images injected via JavaScript -->
+        </div>
+    </section>
+
+    <!-- Eats & Drinks Section (14 Menu Images) -->
+    <section id="menu" class="py-24 px-6 md:px-12 bg-white">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl md:text-5xl mb-4">Eats & Drinks</h2>
+                <p class="text-gray-500 mb-8">Crafted with local ingredients and global inspiration.</p>
+                
+                <!-- Filters -->
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="filter-btn active px-6 py-2 rounded-full border border-shokola-900 bg-shokola-900 text-white text-sm tracking-wide transition" data-filter="all">All</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-shokola-900 text-shokola-900 hover:bg-shokola-900 hover:text-white text-sm tracking-wide transition" data-filter="coffee">Coffee</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-shokola-900 text-shokola-900 hover:bg-shokola-900 hover:text-white text-sm tracking-wide transition" data-filter="food">Food</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-shokola-900 text-shokola-900 hover:bg-shokola-900 hover:text-white text-sm tracking-wide transition" data-filter="treats">Treats</button>
+                    <button class="filter-btn px-6 py-2 rounded-full border border-shokola-900 text-shokola-900 hover:bg-shokola-900 hover:text-white text-sm tracking-wide transition" data-filter="drinks">Cold Drinks</button>
+                </div>
+            </div>
+
+            <!-- Menu Grid Container -->
+            <div id="menu-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Images injected via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Visit Us -->
+    <footer id="visit" class="bg-shokola-900 text-shokola-50 py-20 px-6 md:px-12">
+        <div class="max-w-screen-xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+            <div>
+                <h3 class="font-serif text-3xl mb-6 text-white">Shokola Café</h3>
+                <p class="text-shokola-100/70 mb-2">KPL Rooftop, KN 8 Ave</p>
+                <p class="text-shokola-100/70 mb-6">Kacyiru, Kigali, Rwanda</p>
+                <p class="text-shokola-100/70">+250 788 350 530</p>
+            </div>
+            <div>
+                <h4 class="font-sans font-semibold uppercase tracking-widest text-sm mb-6 text-white">Hours</h4>
+                <p class="text-shokola-100/70 mb-2">Mon - Sat: 8:00 AM - 7:00 PM</p>
+                <p class="text-shokola-100/70 text-red-300">Sunday: Closed</p>
+            </div>
+            <div class="flex flex-col items-center md:items-start">
+                <h4 class="font-sans font-semibold uppercase tracking-widest text-sm mb-6 text-white">Follow Us</h4>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full border border-shokola-100/30 flex items-center justify-center hover:bg-white hover:text-shokola-900 transition">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full border border-shokola-100/30 flex items-center justify-center hover:bg-white hover:text-shokola-900 transition">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-black/95 hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <button id="close-lightbox" class="absolute top-6 right-6 text-white hover:text-gray-300 z-[101]">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Full view" class="max-w-full max-h-[90vh] object-contain shadow-2xl">
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        // --- DATA CONFIGURATION ---
+        const menuData = [
+            { id: 1, src: "1.jpg", category: "coffee", title: "Rwandan Tea/Coffee", desc: "Served fresh" },
+            { id: 2, src: "2.jpg", category: "food", title: "Avocado & Tomato Salad", desc: "Fresh local ingredients" },
+            { id: 3, src: "3.jpg", category: "coffee", title: "Layered Latte", desc: "Smooth & creamy" },
+            { id: 4, src: "4.jpg", category: "coffee", title: "Heart Latte", desc: "Crafted with love" },
+            { id: 5, src: "5.jpg", category: "drinks", title: "Fresh Fruit Smoothie", desc: "Tropical blend" },
+            { id: 6, src: "6.jpg", category: "food", title: "Breakfast Omelette", desc: "Served with coffee" },
+            { id: 7, src: "7.jpg", category: "food", title: "Beef Brochettes & Fries", desc: "A Kigali classic" },
+            { id: 8, src: "8.jpg", category: "drinks", title: "Signature Mocktail", desc: "Refreshing citrus" },
+            { id: 9, src: "9.jpg", category: "treats", title: "Nutella Crepes", desc: "Sweet indulgence" },
+            { id: 10, src: "10.jpg", category: "food", title: "Veggie Wrap", desc: "Healthy & filling" },
+            { id: 11, src: "11.jpg", category: "coffee", title: "Artisan Latte", desc: "Intricate designs" },
+            { id: 12, src: "12.jpg", category: "drinks", title: "Iced Mocha", desc: "Perfect for sunny days" },
+            { id: 13, src: "1.jfif", category: "coffee", title: "Classic Cappuccino", desc: "Rich espresso" },
+            { id: 14, src: "12.jfif", category: "treats", title: "Hot Choc & Mandazi", desc: "Lemon-infused dough" }
+        ];
+
+        // 20 High-Quality Atmosphere Images
+        const vibeData = [
+            "10.jfif",
+            "2.jfif",
+            "3.jfif",
+            "4.jfif",
+            "5.jfif",
+            "6.jfif",
+            "7.jfif",
+            "8.jfif",
+            "9.jfif",
+            "11.jfif",
+            "13.jfif",
+            "14.jfif",
+            "15.jfif",
+            "16.jfif",
+            "17.jfif",
+            "18.jfif",
+            "19.jfif",
+            "20.jfif",
+            "10.jfif", // Duplicated slightly to reach 20 if needed
+            "3.jfif"
+        ];
+
+        // --- RENDER VIBE GALLERY ---
+        const vibeGallery = document.getElementById('vibe-gallery');
+        vibeData.forEach((src, index) => {
+            const div = document.createElement('div');
+            div.className = 'masonry-item overflow-hidden rounded-lg cursor-pointer group relative';
+            div.innerHTML = `
+                <img src="${src}" alt="Atmosphere image ${index+1}" class="w-full h-auto object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition duration-300 flex items-center justify-center">
+                    <i data-lucide="maximize-2" class="text-white opacity-0 group-hover:opacity-100 transition duration-300 w-8 h-8"></i>
+                </div>
+            `;
+            // Add click event for Lightbox
+            div.addEventListener('click', () => openLightbox(src));
+            vibeGallery.appendChild(div);
+        });
+
+        // --- RENDER MENU GALLERY ---
+        const menuGallery = document.getElementById('menu-gallery');
+        menuData.forEach(item => {
+            const div = document.createElement('div');
+            div.className = `menu-item relative aspect-[4/5] overflow-hidden rounded-xl cursor-pointer group`;
+            div.dataset.category = item.category;
+            div.innerHTML = `
+                <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover transition duration-500" loading="lazy">
+                <div class="menu-overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent opacity-0 flex flex-col justify-end p-6">
+                    <h3 class="text-white font-serif text-2xl mb-1">${item.title}</h3>
+                    <p class="text-white/80 font-sans text-sm">${item.desc}</p>
+                </div>
+            `;
+            menuGallery.appendChild(div);
+        });
+
+        // Re-init icons for newly added DOM elements
+        lucide.createIcons();
+
+        // --- FILTER LOGIC ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button styling
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-shokola-900', 'text-white', 'active');
+                    b.classList.add('text-shokola-900');
+                });
+                btn.classList.add('bg-shokola-900', 'text-white', 'active');
+                btn.classList.remove('text-shokola-900');
+
+                // Filter items
+                const filter = btn.dataset.filter;
+                menuItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = 'block';
+                        // Small animation reset
+                        item.style.animation = 'none';
+                        item.offsetHeight; // trigger reflow
+                        item.style.animation = null;
+                        item.classList.add('animate-fade-in');
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // --- LIGHTBOX LOGIC ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const closeLightboxBtn = document.getElementById('close-lightbox');
+
+        function openLightbox(src) {
+            lightboxImg.src = src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+            // Small delay for fade in effect
+            setTimeout(() => {
+                lightbox.classList.remove('opacity-0');
+                lightbox.classList.add('opacity-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('opacity-100');
+            lightbox.classList.add('opacity-0');
+            setTimeout(() => {
+                lightbox.classList.remove('flex');
+                lightbox.classList.add('hidden');
+                lightboxImg.src = '';
+            }, 300); // match transition duration
+            document.body.style.overflow = 'auto';
+        }
+
+        closeLightboxBtn.addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => {
+            if(e.target === lightbox) closeLightbox();
+        });
+
+        // --- NAVBAR SCROLL EFFECT ---
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-md', 'text-shokola-900');
+                navbar.classList.remove('text-white', 'py-4');
+                navbar.classList.add('py-3');
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-md', 'text-shokola-900', 'py-3');
+                navbar.classList.add('text-white', 'py-4');
+            }
+        });
+    </script>
+</body>
+</html>
